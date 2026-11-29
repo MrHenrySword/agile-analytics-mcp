@@ -11,7 +11,7 @@ It works during the trial and on every paid plan, for the people who hold a
 seat (on Team and Business, the assigned people; on a trial, on Premium and
 on the older plans, everyone in the organisation). It answers only when the
 extension is installed in your organisation, the organisation is on its
-trial or has a valid licence, and a workflow mapping is saved for the
+trial or has a valid license, and a workflow mapping is saved for the
 project. Nothing is sent to Baytek.
 
 Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
@@ -224,7 +224,7 @@ later), then the Azure CLI.
   one that failed is `not-checked`; a check that could not run says why with
   an error code (for example `team-not-found`). It also gives the
   connector's version and the organisation it looked at, and nothing else:
-  no names, no e-mail addresses, nothing about the licence but those words.
+  no names, no e-mail addresses, nothing about the license but those words.
 
 Every answer also carries `scope`: `includesSubTeams` (the extension's
 "Include the sub-teams' work" applies to this team and is on) and
@@ -287,11 +287,11 @@ command is offered anyway.
   an extension admin, and who asked for access) and your own Azure DevOps
   identity, to see whether you hold a seat. They are used on your computer
   for a yes or no. None of it is put in an answer.
-- **Licence state:** whether your organisation is on its trial or has a
-  valid licence, from what the extension last stored in Azure DevOps: the
-  plan, when the licence was last validated, the trial dates and when the
-  extension last reached the licence server. **Never** the activation token,
-  the licence's id or the organisation name on it.
+- **License state:** whether your organisation is on its trial or has a
+  valid license, from what the extension last stored in Azure DevOps: the
+  plan, when the license was last validated, the trial dates and when the
+  extension last reached the license server. **Never** the activation token,
+  the license's id or the organisation name on it.
 - **Never** guesses a workflow mapping: no saved mapping means the answer
   `workflow-not-mapped`.
 
@@ -305,7 +305,7 @@ version.
 
 Requests to `dev.azure.com` and `extmgmt.dev.azure.com`, made with your own
 access. **Nothing is sent to Baytek**: no telemetry, no usage counts, and
-the licence is checked on your computer from what is stored in your Azure
+the license is checked on your computer from what is stored in your Azure
 DevOps organisation, not by asking Baytek. The answers go to your assistant, and what your assistant
 does with them is between you and your assistant's provider.
 
@@ -340,12 +340,12 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
   plan only once the extension has stored it), and make sure the token or
   the Azure CLI sign-in belongs to the same account you use in the browser.
 - `licence-inactive`: the organisation's trial has ended and it has no valid
-  licence, or its licence has not been confirmed for 30 days. That happens
+  license, or its license has not been confirmed for 30 days. That happens
   when nobody has opened the Agile Analytics hub page for 30 days (a
-  dashboard widget does not count), or when the stored licence needs
-  attention. Open Agile Analytics in Azure DevOps: a valid licence is
+  dashboard widget does not count), or when the stored license needs
+  attention. Open Agile Analytics in Azure DevOps: a valid license is
   confirmed again when the hub opens, and the trial-ended screen shows how to
-  add a licence key. If the answer stays the same, an admin opens
+  add a license key. If the answer stays the same, an admin opens
   Configuration → License and follows the message there, or writes to
   license@baytekdev.com.
 - `settings-unreadable`: the extension's settings could not be read (is the
