@@ -1,5 +1,16 @@
 # Agile Analytics local AI connector
 
+> **From version 6.84.0, the connector sends Baytek a short usage summary.**
+> It holds the connector version, which tools were called, how each call
+> ended, your organisation id and a count. It never holds project or team
+> names, work item content or ids, the numbers it works out, your questions
+> or answers, who you are, or any token (details in "What leaves your
+> computer" below). If your team approved the connector because it connects
+> only to Azure DevOps, review this first. To turn it off, an extension admin
+> opens Configuration → Privacy and chooses "Opt out" under "Usage
+> telemetry". To stay on the last version that sends nothing, start the
+> connector with `npx -y @baytekdev/agile-analytics-mcp@6.83.3`.
+
 Ask Claude, or another assistant that supports the Model Context Protocol
 (MCP), about your team's Agile Analytics numbers: sprint summary, cycle
 time, flow efficiency, work in progress, aging and forecast. The connector
@@ -12,7 +23,8 @@ seat (on Team and Business, the assigned people; on a trial, on Premium and
 on the older plans, everyone in the organisation). It answers only when the
 extension is installed in your organisation, the organisation is on its
 trial or has a valid license, and a workflow mapping is saved for the
-project. Nothing is sent to Baytek.
+project. It sends Baytek only a short usage summary, never work item data,
+names or questions.
 
 Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
 
@@ -83,7 +95,7 @@ before 6.76.1) although the variable is set, your assistant is not passing it
 to the connector: use the `"env"` block.
 
 The token stays in the connector's memory. It is never printed, logged or
-written anywhere.
+written anywhere. It is never sent to Baytek.
 
 ## 2. Add the connector to your assistant
 
@@ -278,7 +290,8 @@ command is offered anyway.
   cover, each type's states with their Azure DevOps category, so finished
   or removed states are left out as the Aging view does.
 - **Agile Analytics settings:** the saved workflow mapping, the "Exclude
-  from metrics" list, the Item Types mapping, the admin switch, your own
+  from metrics" list, the Item Types mapping, the admin switch, the
+  organisation's Usage telemetry choice, your own
   WIP limit and weekend preferences, the organisation and project weekend
   defaults, and the sub-teams choice: named settings only. It never lists
   the settings, so it cannot see other values.
@@ -292,6 +305,9 @@ command is offered anyway.
   plan, when the license was last validated, the trial dates and when the
   extension last reached the license server. **Never** the activation token,
   the license's id or the organisation name on it.
+- **Your organisation's id:** read from Azure DevOps just before a usage
+  summary is sent (the same read the seat check makes), so the summary
+  names the organisation by its id, never by the name you typed.
 - **Never** guesses a workflow mapping: no saved mapping means the answer
   `workflow-not-mapped`.
 
@@ -303,11 +319,60 @@ version.
 
 ## What leaves your computer
 
-Requests to `dev.azure.com` and `extmgmt.dev.azure.com`, made with your own
-access. **Nothing is sent to Baytek**: no telemetry, no usage counts, and
-the license is checked on your computer from what is stored in your Azure
-DevOps organisation, not by asking Baytek. The answers go to your assistant, and what your assistant
+`dev.azure.com` and `extmgmt.dev.azure.com`, with your own access, for
+everything it reads. One more address, `ado-analytics.baytekdev.com`,
+receives the usage summary and nothing else. The license is still checked
+on your computer from what is stored in your Azure DevOps organisation, not
+by asking Baytek. The answers go to your assistant, and what your assistant
 does with them is between you and your assistant's provider.
+
+### What the local AI connector sends to Baytek
+
+From version 6.84.0, the connector adds up its calls and sends Baytek a
+short usage summary for each assistant session, not a message per question.
+Baytek keeps one total a day for each organisation. The summary holds five
+things:
+
+1. The connector's version.
+2. Which tools were called, by their fixed names (for example
+   `sprint_summary`).
+3. How each call ended: worked, `licence-inactive`, `no-seat`,
+   `disabled-by-admin`, or an error category.
+4. Your Azure DevOps organisation id, the same id the extension already
+   sends.
+5. A count of calls for each tool and outcome.
+
+We use it to keep the service secure, to spot misuse, and to see whether the
+connector works as designed.
+
+### What it never sends
+
+Project or team names. Work item content or work item ids. The numbers it
+works out for you. Your questions or your assistant's answers. Who you are:
+no name, no email address, no user id. Your personal access token or any
+other sign-in token. The five things above are the whole message.
+
+Like any web request, the summary arrives from your computer's IP address.
+We use it only to limit abuse and do not keep it with the summary.
+
+### How to turn it off
+
+An extension admin opens Configuration → Privacy and chooses "Opt out"
+under "Usage telemetry". From then on the connector sends nothing to
+Baytek, for everyone in the organisation, and keeps answering as before.
+"Allow the local AI connector" in Configuration → General is a different
+switch: it turns the connector itself off.
+
+### What happens when our server cannot be reached
+
+Nothing changes for you. The connector answers as normal: the same numbers,
+no error message. It never waits for our server before it answers.
+
+### What stays exactly as it is
+
+The connector runs on your own computer, only reads, and uses your own Azure
+DevOps access. Your work item data is never sent to Baytek. The license and
+the seat are still checked on your computer.
 
 ## Turning it off for your organisation
 
@@ -366,7 +431,8 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
 
 The project's team list, each team's areas and each team's working days are
 kept in memory for 10 minutes; nothing is written to disk, and closing the
-assistant forgets them. Everything else, including the admin switch and the
+assistant forgets them. The counts for the usage summary are kept in memory
+until they are sent. Everything else, including the admin switch and the
 workflow mapping, is read fresh on every call. A team or area change in
 Azure DevOps can take up to 10 minutes to show; restart the assistant to
 see it at once.
