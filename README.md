@@ -329,7 +329,9 @@ does with them is between you and your assistant's provider.
 ### What the local AI connector sends to Baytek
 
 From version 6.84.0, the connector adds up its calls and sends Baytek a
-short usage summary for each assistant session, not a message per question.
+short usage summary when the assistant ends the session, and after any 15
+minutes without a call, so a long session can send more than one. It never
+sends a message per question.
 Baytek keeps one total a day for each organisation. The summary holds five
 things:
 
@@ -361,7 +363,9 @@ An extension admin opens Configuration → Privacy and chooses "Opt out"
 under "Usage telemetry". From then on the connector sends nothing to
 Baytek, for everyone in the organisation, and keeps answering as before.
 "Allow the local AI connector" in Configuration → General is a different
-switch: it turns the connector itself off.
+switch: it turns the connector itself off. The connector follows only the
+Usage telemetry choice in Configuration → Privacy. It does not run in a
+browser, so it cannot see your browser's Global Privacy Control signal.
 
 ### What happens when our server cannot be reached
 
