@@ -23,8 +23,9 @@ seat (on Team and Business, the assigned people; on a trial, on Premium and
 on the older plans, everyone in the organisation). It answers only when the
 extension is installed in your organisation, the organisation is on its
 trial or has a valid license, and a workflow mapping is saved for the
-project. It sends Baytek only a short usage summary, never work item data,
-names or questions.
+project. From version 6.85.0, it follows the views an admin restricted under Configuration →
+Access Control → User View Permissions. It sends Baytek only a short usage
+summary, never work item data, names or questions.
 
 Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
 
@@ -300,6 +301,11 @@ command is offered anyway.
   an extension admin, and who asked for access) and your own Azure DevOps
   identity, to see whether you hold a seat. They are used on your computer
   for a yes or no. None of it is put in an answer.
+- **Your views:** the organisation's access list (which views members may
+  see, and who is an extension admin) and, only when the tool's view is
+  restricted for members, your own Azure DevOps identity, to follow User View
+  Permissions exactly as the extension does. Used on your computer for a yes
+  or no; none of it is put in an answer.
 - **License state:** whether your organisation is on its trial or has a
   valid license, from what the extension last stored in Azure DevOps: the
   plan, when the license was last validated, the trial dates and when the
@@ -339,7 +345,8 @@ things:
 2. Which tools were called, by their fixed names (for example
    `sprint_summary`).
 3. How each call ended: worked, `licence-inactive`, `no-seat`,
-   `disabled-by-admin`, or an error category.
+   `disabled-by-admin`, or an error category. A call answered
+   `view-restricted` is not counted.
 4. Your Azure DevOps organisation id, the same id the extension already
    sends.
 5. A count of calls for each tool and outcome.
@@ -408,6 +415,10 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
   DevOps once and ask again (after a plan change the connector sees the new
   plan only once the extension has stored it), and make sure the token or
   the Azure CLI sign-in belongs to the same account you use in the browser.
+- `view-restricted`: your Agile Analytics admin has restricted this tool's
+  view for you (Configuration → Access Control → User View Permissions; for
+  example Cycle Time for `cycle_time`). The connector follows the same rule
+  as the extension, so ask that admin if you need the view.
 - `licence-inactive`: the organisation's trial has ended and it has no valid
   license, or its license has not been confirmed for 30 days. That happens
   when nobody has opened the Agile Analytics hub page for 30 days (a
