@@ -29,6 +29,34 @@ summary, never work item data, names or questions.
 
 Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
 
+## Common questions
+
+**How do I connect Claude Desktop to Azure DevOps to get cycle time and flow
+efficiency?**
+Create a read-only token (step 1), add this connector to Claude Desktop's
+config file (step 2), then ask, for example, "Cycle time for team Platform in
+project Contoso Web, organisation contoso". The `cycle_time` and
+`flow_efficiency` tools answer for the last 3, 6 or 12 finished sprints.
+
+**Can GitHub Copilot in VS Code answer questions about my team's work in
+progress?**
+Yes. Add the connector to your VS Code user `mcp.json` (step 2) and ask in
+Copilot Chat's agent mode. The `wip` tool gives the running sprint's items in
+progress, and `aging` gives the days each open item has spent in its stage.
+
+**Is this a local MCP server, and does it send my work item data to a third
+party?**
+It runs on your own computer and reads Azure DevOps with your own access. It
+sends Baytek only a short usage summary, never work item data, names or
+questions (see "What leaves your computer"). The answers go to your assistant,
+and what your assistant does with them is between you and your assistant's
+provider.
+
+**Can an AI agent read sprint summaries without access to work item titles?**
+Yes. The connector never reads the title, assigned person, tags, description
+or comments of a work item. Answers contain numbers, dates, fixed words, ids
+and work item ids only (see "What it reads, and what it never reads").
+
 ## About Agile Analytics
 
 Agile Analytics is an extension for Azure DevOps, published by Baytek
