@@ -241,11 +241,11 @@ later), then the Azure CLI.
 - `sprint_summary` (`sprintId`, default the last finished sprint): delivered
   items and points, cycle time, carryover, and commitment (committed at the
   end of day one, completed of committed, reliability, scope added and
-  removed). Commitment is `null` until the end of day one has passed. A story
-  counts in the sprint of its own Iteration, not in a sprint that only holds
-  its child tasks. A finished story whose Iteration is not one of the team's
-  sprints counts once: in the sprint with its tasks in which it was finished,
-  or the last one before that.
+  removed). Commitment is `null` until the end of day one has passed. An item
+  counts only in the sprint of its own Iteration, as the Azure DevOps Velocity
+  chart counts it: not in a sprint that only holds its child tasks, and in no
+  sprint when its Iteration is not one of the team's sprints (for example the
+  backlog, a release or another team's sprint).
 - `cycle_time` and `flow_efficiency` (`sprints` 3, 6 or 12, default 6): the
   last N **finished** sprints, never the running one. `from` and `to` are
   the dates those sprints cover (the earliest start and the latest end), so
