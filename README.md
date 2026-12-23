@@ -2,7 +2,7 @@
 
 > **From version 6.84.0, the connector sends Baytek a short usage summary.**
 > It holds the connector version, which tools were called, how each call
-> ended, your organisation id and a count. It never holds project or team
+> ended, your organization id and a count. It never holds project or team
 > names, work item content or ids, the numbers it works out, your questions
 > or answers, who you are, or any token (details in "What leaves your
 > computer" below). If your team approved the connector because it connects
@@ -20,8 +20,8 @@ runs the extension's own metric code.
 
 It works during the trial and on every paid plan, for the people who hold a
 seat (on Team and Business, the assigned people; on a trial, on Premium and
-on the older plans, everyone in the organisation). It answers only when the
-extension is installed in your organisation, the organisation is on its
+on the older plans, everyone in the organization). It answers only when the
+extension is installed in your organization, the organization is on its
 trial or has a valid license, and a workflow mapping is saved for the
 project. From version 6.85.0, it follows the views an admin restricted under Configuration →
 Access Control → User View Permissions. It sends Baytek only a short usage
@@ -35,7 +35,7 @@ Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
 efficiency?**
 Create a read-only token (step 1), add this connector to Claude Desktop's
 config file (step 2), then ask, for example, "Cycle time for team Platform in
-project Contoso Web, organisation contoso". The `cycle_time` and
+project Contoso Web, organization contoso". The `cycle_time` and
 `flow_efficiency` tools answer for the last 3, 6 or 12 finished sprints.
 
 **Can GitHub Copilot in VS Code answer questions about my team's work in
@@ -68,7 +68,7 @@ Monte Carlo forecasts, DORA metrics, and reports for stakeholders.
 - Every view runs in your browser with four read-only permissions. Sprint
   contents, work item titles, pull requests, code, comments and attachments
   are not sent to a Baytek server.
-- Every Azure DevOps organisation gets a 30-day free trial on install, with
+- Every Azure DevOps organization gets a 30-day free trial on install, with
   no payment details.
 
 Where to go next:
@@ -77,7 +77,7 @@ Where to go next:
 - Documentation: https://ado-analytics.baytekdev.com/docs/
 - How the numbers are calculated:
   https://github.com/MrHenrySword/agile-analytics-mcp/blob/main/docs/how-the-numbers-are-calculated.md
-- What data leaves your organisation:
+- What data leaves your organization:
   https://github.com/MrHenrySword/agile-analytics-mcp/blob/main/docs/data-and-privacy.md
 - Pricing: https://ado-analytics.baytekdev.com/pricing/
 - Release notes: https://ado-analytics.baytekdev.com/release-notes/
@@ -86,16 +86,16 @@ Where to go next:
 
 - **Node.js 22 or later** on your computer (`node --version`). The connector
   runs with `npx`, which comes with Node.js.
-- **Agile Analytics installed** in your Azure DevOps organisation, with a
+- **Agile Analytics installed** in your Azure DevOps organization, with a
   **workflow mapping saved** for the project you ask about (Configuration →
   Workflow Mapping in the extension).
 - **The admin switch on** (it is on unless an admin turned it off; see
-  "Turning it off for your organisation" below).
+  "Turning it off for your organization" below).
 
 ## 1. Create a personal access token
 
 In Azure DevOps, open **User settings → Personal access tokens → New Token**.
-Pick your organisation, an expiry date, and exactly these three scopes:
+Pick your organization, an expiry date, and exactly these three scopes:
 
 - **Work Items: Read**
 - **Project and Team: Read**
@@ -195,16 +195,16 @@ project `.mcp.json`: those files are often shared or committed.
 
 ## 3. Ask
 
-Name the organisation (the `dev.azure.com/<org>` part), the project and the
+Name the organization (the `dev.azure.com/<org>` part), the project and the
 team. For example: "Sprint summary for team Platform in project Contoso Web,
-organisation contoso". Each answer is the tool's numbers; your assistant
+organization contoso". Each answer is the tool's numbers; your assistant
 turns them into words.
 
 **First time?** Ask "check the Agile Analytics connector status for
-organisation contoso" (the `status` tool, below): it says what is still
+organization contoso" (the `status` tool, below): it says what is still
 missing, one check at a time.
 
-### Remembering your organisation, project and team
+### Remembering your organization, project and team
 
 If you mostly ask about one team, set these once in the server entry's
 `"env"` block (next to the token) and leave them out of your questions:
@@ -227,8 +227,8 @@ them unset (or empty) changes nothing.
 
 If you would rather not create a token, the connector can use the Azure CLI:
 run `az login` once, and leave `AZURE_DEVOPS_PAT` unset. This works for
-organisations connected to Microsoft Entra, with an account that is a member
-of the organisation; Microsoft-account-only organisations cannot use it and
+organizations connected to Microsoft Entra, with an account that is a member
+of the organization; Microsoft-account-only organizations cannot use it and
 need a token. To pick the Entra tenant, add
 `"--tenant", "<tenant-guid>"` to `args` (anything but a GUID is refused).
 
@@ -245,7 +245,11 @@ later), then the Azure CLI.
   counts only in the sprint of its own Iteration, as the Azure DevOps Velocity
   chart counts it: not in a sprint that only holds its child tasks, and in no
   sprint when its Iteration is not one of the team's sprints (for example the
-  backlog, a release or another team's sprint).
+  backlog, a release or another team's sprint). `listedOnlyThroughTasks`
+  (`count`, `finished`, `ids`, `truncated`) says how many items the sprint
+  lists only through their tasks count in no sprint for that reason, so your
+  assistant can explain a 0. `cycle_time`, `flow_efficiency` and `forecast`
+  carry the same field for their sprints, each item once.
 - `cycle_time` and `flow_efficiency` (`sprints` 3, 6 or 12, default 6): the
   last N **finished** sprints, never the running one. `from` and `to` are
   the dates those sprints cover (the earliest start and the latest end), so
@@ -268,7 +272,7 @@ later), then the Azure CLI.
   project and team) and `plan` (`open` / `assigned-seats`). A check after
   one that failed is `not-checked`; a check that could not run says why with
   an error code (for example `team-not-found`). It also gives the
-  connector's version and the organisation it looked at, and nothing else:
+  connector's version and the organization it looked at, and nothing else:
   no names, no e-mail addresses, nothing about the license but those words.
 
 Every answer also carries `scope`: `includesSubTeams` (the extension's
@@ -276,10 +280,20 @@ Every answer also carries `scope`: `includesSubTeams` (the extension's
 `excludedTeamCount` (how many other teams' items this answer leaves out),
 so it counts the same items as the extension does.
 
-On Premium (a plan open to the whole organisation, trials and the older
+The connector counts by the extension's rules. Which work item types count
+comes from the Item Types saved in the extension; with none saved for the
+team or its project, Bug counts only when the team manages bugs with its
+requirements in Azure DevOps, as the Azure DevOps Velocity chart does. An
+item is finished when its state matches Complete / Done in the Workflow
+Mapping. A state the mapping places in another stage counts in that stage
+even when its name has a Done word ("Dev Done" placed in Test), unless an
+admin switched that off for the mapping, and a Done word must start a word
+of the state name ("Done" matches "Dev Done", not "Abandoned").
+
+On Premium (a plan open to the whole organization, trials and the older
 plans included), every answer of the six tools also carries
 `openInAgileAnalytics`: a link that opens the matching view of the
-extension for that team, built only from the organisation, project and
+extension for that team, built only from the organization, project and
 team you gave and fixed words, for example
 `https://dev.azure.com/contoso/Contoso%20Web/_apps/hub/Baytek.agile-analytics.agile-analytics-hub#view=cycle-time&team=Platform`.
 On Team and Business the answers are the same without the link. When the
@@ -294,15 +308,15 @@ structured content of that shape.
 
 Three commands your assistant can offer in its prompt or slash-command
 menu: **Sprint review** (`sprint_review`), **Stand-up** (`stand_up`) and
-**Forecast** (`forecast`). Each takes an optional organisation, project and
+**Forecast** (`forecast`). Each takes an optional organization, project and
 team (the remembered ones by default) and gives your assistant a short task:
 which tools to call and how to present the answer (numbers and their dates
 first, sample sizes, work item ids to open, never invented titles or names,
 and a word of caution when a number rests on few sprints). With no
-organisation known, the task starts by asking you for it.
+organization known, the task starts by asking you for it.
 
 The commands are part of the **Premium** plan, that is a plan open to the
-whole organisation (trials and the older plans count too). On Team and
+whole organization (trials and the older plans count too). On Team and
 Business the command answers that it is part of Premium; the six questions
 and the `status` check still work on every plan for everyone who holds a
 seat: ask them in your own words. When the plan cannot be read, the
@@ -316,43 +330,44 @@ command is offered anyway.
 - **Work item fields:** state, type, dates, sprint and area path,
   estimates, board column and the blocked flag. **Never** the title,
   assigned person, tags, description or comments.
-- **Team settings:** the team's sprints and working days, and which teams
-  sit under this one.
+- **Team settings:** the team's sprints and working days, which teams sit
+  under this one and, when no Item Types are saved, whether the team manages
+  bugs with its requirements (its backlog configuration).
 - **Work item types:** the project's work item type names and, when an
   aging answer has open items in states the Workflow Mapping does not
   cover, each type's states with their Azure DevOps category, so finished
   or removed states are left out as the Aging view does.
 - **Agile Analytics settings:** the saved workflow mapping, the "Exclude
   from metrics" list, the Item Types mapping, the admin switch, the
-  organisation's Usage telemetry choice, your own
-  WIP limit and weekend preferences, the organisation and project weekend
+  organization's Usage telemetry choice, your own
+  WIP limit and weekend preferences, the organization and project weekend
   defaults, and the sub-teams choice: named settings only. It never lists
   the settings, so it cannot see other values.
 - **Your seat:** the plan's access rule the extension last stored and, when
-  it limits seats, the organisation's access list (who is assigned, who is
+  it limits seats, the organization's access list (who is assigned, who is
   an extension admin, and who asked for access) and your own Azure DevOps
   identity, to see whether you hold a seat. They are used on your computer
   for a yes or no. None of it is put in an answer.
-- **Your views:** the organisation's access list (which views members may
+- **Your views:** the organization's access list (which views members may
   see, and who is an extension admin) and, only when the tool's view is
   restricted for members, your own Azure DevOps identity, to follow User View
   Permissions exactly as the extension does. Used on your computer for a yes
   or no; none of it is put in an answer.
-- **License state:** whether your organisation is on its trial or has a
+- **License state:** whether your organization is on its trial or has a
   valid license, from what the extension last stored in Azure DevOps: the
   plan, when the license was last validated, the trial dates and when the
   extension last reached the license server. **Never** the activation token,
-  the license's id or the organisation name on it.
-- **Your organisation's id:** read from Azure DevOps just before a usage
+  the license's id or the organization name on it.
+- **Your organization's id:** read from Azure DevOps just before a usage
   summary is sent (the same read the seat check makes), so the summary
-  names the organisation by its id, never by the name you typed.
+  names the organization by its id, never by the name you typed.
 - **Never** guesses a workflow mapping: no saved mapping means the answer
   `workflow-not-mapped`.
 
 Answers contain numbers, dates, fixed words, ids and work item ids only,
 never a title, a name or a comment. The exceptions are what you typed
-yourself: the link back to the extension (organisation, project and team)
-and, in the `status` answer, the organisation name and the connector's
+yourself: the link back to the extension (organization, project and team)
+and, in the `status` answer, the organization name and the connector's
 version.
 
 ## What leaves your computer
@@ -360,7 +375,7 @@ version.
 `dev.azure.com` and `extmgmt.dev.azure.com`, with your own access, for
 everything it reads. One more address, `ado-analytics.baytekdev.com`,
 receives the usage summary and nothing else. The license is still checked
-on your computer from what is stored in your Azure DevOps organisation, not
+on your computer from what is stored in your Azure DevOps organization, not
 by asking Baytek. The answers go to your assistant, and what your assistant
 does with them is between you and your assistant's provider.
 
@@ -370,7 +385,7 @@ From version 6.84.0, the connector adds up its calls and sends Baytek a
 short usage summary when the assistant ends the session, and after any 15
 minutes without a call, so a long session can send more than one. It never
 sends a message per question.
-Baytek keeps one total a day for each organisation. The summary holds five
+Baytek keeps one total a day for each organization. The summary holds five
 things:
 
 1. The connector's version.
@@ -379,7 +394,7 @@ things:
 3. How each call ended: worked, `licence-inactive`, `no-seat`,
    `disabled-by-admin`, or an error category. A call answered
    `view-restricted` is not counted.
-4. Your Azure DevOps organisation id, the same id the extension already
+4. Your Azure DevOps organization id, the same id the extension already
    sends.
 5. A count of calls for each tool and outcome.
 
@@ -400,7 +415,7 @@ We use it only to limit abuse and do not keep it with the summary.
 
 An extension admin opens Configuration → Privacy and chooses "Opt out"
 under "Usage telemetry". From then on the connector sends nothing to
-Baytek, for everyone in the organisation, and keeps answering as before.
+Baytek, for everyone in the organization, and keeps answering as before.
 "Allow the local AI connector" in Configuration → General is a different
 switch: it turns the connector itself off. The connector follows only the
 Usage telemetry choice in Configuration → Privacy. It does not run in a
@@ -417,9 +432,9 @@ The connector runs on your own computer, only reads, and uses your own Azure
 DevOps access. Your work item data is never sent to Baytek. The license and
 the seat are still checked on your computer.
 
-## Turning it off for your organisation
+## Turning it off for your organization
 
-An organisation admin can turn the connector off for everyone in the
+An organization admin can turn the connector off for everyone in the
 extension: **Configuration → General, "Allow the local AI connector"**. It
 is on unless turned off. The connector reads this setting before every
 answer; when it is off, every tool answers `disabled-by-admin`, and when it
@@ -434,15 +449,15 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
 - `azure-cli-sign-in-required`: Azure DevOps did not accept your sign-in, or
   there is none. Check that `AZURE_DEVOPS_PAT` is set, has not expired and has
   the three scopes (see step 1). On the Azure CLI route, run `az login` again;
-  if the organisation is not connected to Microsoft Entra, or your account is
+  if the organization is not connected to Microsoft Entra, or your account is
   not a member of it, the Azure CLI route cannot work there, so use a token.
 - `workflow-not-mapped`: save a workflow mapping for this project in the
   extension first.
 - `disabled-by-admin`: an admin turned the connector off.
-- `no-seat`: your organisation's plan gives Agile Analytics to assigned
+- `no-seat`: your organization's plan gives Agile Analytics to assigned
   people only (Team and Business), and you are not one of them. Ask an
   extension admin to assign you a seat in Configuration → Access Control. On
-  a trial, on Premium and on the older plans everyone in the organisation can
+  a trial, on Premium and on the older plans everyone in the organization can
   use the connector. Two things to check first: open Agile Analytics in Azure
   DevOps once and ask again (after a plan change the connector sees the new
   plan only once the extension has stored it), and make sure the token or
@@ -451,7 +466,7 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
   view for you (Configuration → Access Control → User View Permissions; for
   example Cycle Time for `cycle_time`). The connector follows the same rule
   as the extension, so ask that admin if you need the view.
-- `licence-inactive`: the organisation's trial has ended and it has no valid
+- `licence-inactive`: the organization's trial has ended and it has no valid
   license, or its license has not been confirmed for 30 days. That happens
   when nobody has opened the Agile Analytics hub page for 30 days (a
   dashboard widget does not count), or when the stored license needs
@@ -476,13 +491,14 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
 
 ## What it keeps between calls
 
-The project's team list, each team's areas and each team's working days are
-kept in memory for 10 minutes; nothing is written to disk, and closing the
-assistant forgets them. The counts for the usage summary are kept in memory
-until they are sent. Everything else, including the admin switch and the
-workflow mapping, is read fresh on every call. A team or area change in
-Azure DevOps can take up to 10 minutes to show; restart the assistant to
-see it at once.
+The project's team list, each team's areas, each team's working days and
+whether each team manages bugs with its requirements are kept in memory for
+10 minutes; nothing is written to disk, and closing the assistant forgets
+them. The counts for the usage summary are kept in memory until they are
+sent. Everything else, including the admin switch and the workflow mapping,
+is read fresh on every call. A team, area or bug-setting change in Azure
+DevOps can take up to 10 minutes to show; restart the assistant to see it at
+once.
 
 ## Not in this version
 
