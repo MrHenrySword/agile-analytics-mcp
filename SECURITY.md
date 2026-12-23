@@ -30,5 +30,5 @@ confirmation.
 ## More
 
 - Security overview: https://ado-analytics.baytekdev.com/security/
-- What data leaves your organisation: [docs/data-and-privacy.md](docs/data-and-privacy.md)
+- What data leaves your organization: [docs/data-and-privacy.md](docs/data-and-privacy.md)
 - Privacy Policy: https://ado-analytics.baytekdev.com/privacy/
