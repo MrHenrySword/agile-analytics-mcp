@@ -19,13 +19,15 @@ answers with the same numbers the Agile Analytics extension shows, because it
 runs the extension's own metric code.
 
 It works during the trial and on every paid plan, for the people who hold a
-seat (on Team and Business, the assigned people; on a trial, on Premium and
-on the older plans, everyone in the organization). It answers only when the
-extension is installed in your organization, the organization is on its
-trial or has a valid license, and a workflow mapping is saved for the
-project. From version 6.85.0, it follows the views an admin restricted under Configuration →
-Access Control → User View Permissions. It sends Baytek only a short usage
-summary, never work item data, names or questions.
+seat (on Team and Business, the assigned people; on Premium and the Founder
+plan (grandfathered), everyone in the organization unless an admin limits
+access to assigned users; on a trial and on the other older plans,
+everyone). It answers only when the extension is installed in your
+organization, the organization is on its trial or has a valid license, and a
+workflow mapping is saved for the project. From version 6.85.0, it follows
+the views an admin restricted under Configuration → Access Control → User
+View Permissions. It sends Baytek only a short usage summary, never work item
+data, names or questions.
 
 Full guide: https://ado-analytics.baytekdev.com/docs/local-ai-connector/
 
@@ -233,7 +235,7 @@ need a token. To pick the Entra tenant, add
 `"--tenant", "<tenant-guid>"` to `args` (anything but a GUID is refused).
 
 The connector looks for credentials in this order: `AZURE_DEVOPS_PAT`, then
-the older `AZURE_DEVOPS_MCP_TEST_PAT` (still honoured, will be removed
+the older `AZURE_DEVOPS_MCP_TEST_PAT` (still honored, will be removed
 later), then the Azure CLI.
 
 ## Tools
@@ -439,7 +441,7 @@ extension: **Configuration → General, "Allow the local AI connector"**. It
 is on unless turned off. The connector reads this setting before every
 answer; when it is off, every tool answers `disabled-by-admin`, and when it
 cannot be read the answer is `settings-unreadable`, never "on". The switch
-is honoured by the connector on each person's computer; it does not change
+is honored by the connector on each person's computer; it does not change
 anyone's Azure DevOps permissions.
 
 ## Errors
@@ -454,14 +456,16 @@ Errors are a bare code, for example `{"error":"workflow-not-mapped"}`:
 - `workflow-not-mapped`: save a workflow mapping for this project in the
   extension first.
 - `disabled-by-admin`: an admin turned the connector off.
-- `no-seat`: your organization's plan gives Agile Analytics to assigned
-  people only (Team and Business), and you are not one of them. Ask an
-  extension admin to assign you a seat in Configuration → Access Control. On
-  a trial, on Premium and on the older plans everyone in the organization can
-  use the connector. Two things to check first: open Agile Analytics in Azure
-  DevOps once and ask again (after a plan change the connector sees the new
-  plan only once the extension has stored it), and make sure the token or
-  the Azure CLI sign-in belongs to the same account you use in the browser.
+- `no-seat`: Agile Analytics is open to assigned people only (always on Team
+  and Business, on Premium and the Founder plan (grandfathered) when an admin
+  limits access to assigned users),
+  and you are not one of them. Ask an extension admin to assign you in
+  Configuration → Access Control. On a trial and on the other older plans everyone
+  in the organization can use the connector. Two things to check first: open
+  Agile Analytics in Azure DevOps once and ask again (after a plan change the
+  connector sees the new plan only once the extension has stored it), and
+  make sure the token or the Azure CLI sign-in belongs to the same account
+  you use in the browser.
 - `view-restricted`: your Agile Analytics admin has restricted this tool's
   view for you (Configuration → Access Control → User View Permissions; for
   example Cycle Time for `cycle_time`). The connector follows the same rule
